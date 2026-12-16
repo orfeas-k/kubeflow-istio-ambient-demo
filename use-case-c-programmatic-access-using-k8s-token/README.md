@@ -141,22 +141,22 @@ To test scenario 2 "Access resources only in your namespace from outside the clu
     ```
     Two HTTPRoutes should have been created in the user namespace:
     ```sh
-    NAME                     HOSTNAMES                                           AGE
-    sklearn-iris             ["sklearn-iris-my-profile.example.com"]             18h
-    sklearn-iris-predictor   ["sklearn-iris-predictor-my-profile.example.com"]   18h
+    NAME                     HOSTNAMES                                                          AGE
+    sklearn-iris             ["sklearn-iris-kubeflow-user-example-com.example.com"]             18h
+    sklearn-iris-predictor   ["sklearn-iris-predictor-kubeflow-user-example-com.example.com"]   18h
     ```
 3. Hit the ISVC or directly the predictor
     ```sh
-    $ curl -H "Host: sklearn-iris-kubeflow-user-example-com.example.com"  -H "Authorization: Bearer $cookie" -H "Content-Type: application/json" -d @./iris-input.json http://localhost:8080/v1/models/sklearn-iris:predict
+    $ curl -H "Host: sklearn-iris-kubeflow-user-example-com.example.com"  -H "Authorization: Bearer $token" -H "Content-Type: application/json" -d @./iris-input.json http://localhost:8080/v1/models/sklearn-iris:predict
     {"predictions":[1,1]}
 
     # the predictor directly
-    curl -H "Host: sklearn-iris-predictor-kubeflow-user-example-com.example.com"  -H "Authorization: Bearer $cookie" -H "Content-Type: application/json" -d @./iris-input.json http://localhost:8080/v1/models/sklearn-iris:predict    
+    curl -H "Host: sklearn-iris-predictor-kubeflow-user-example-com.example.com"  -H "Authorization: Bearer $token" -H "Content-Type: application/json" -d @./iris-input.json http://localhost:8080/v1/models/sklearn-iris:predict
     {"predictions":[1,1]}
     ```
     Curling an ISVC in a different user namespace should fail
     ```sh
-    $ curl -H "Host: sklearn-iris-predictor-my-profile.example.com"  -H "Authorization: Bearer $cookie" -H "Content-Type: application/json" -d @./iris-input.json http://localhost:8080/v1/models/sklearn-iris:predict
+    $ curl -H "Host: sklearn-iris-predictor-my-profile.example.com"  -H "Authorization: Bearer $token" -H "Content-Type: application/json" -d @./iris-input.json http://localhost:8080/v1/models/sklearn-iris:predict
     RBAC: access denied
     ```
 
@@ -172,6 +172,9 @@ To test scenario 3 "Access resources only in your namespace from other pods in t
 (base) jovyan@tet-0:~$ curl ml-pipeline-ui-artifact.my-profile
 RBAC: access denied
 ```
+
+  The HTML response confirms that the notebook reached the local `ml-pipeline-ui-artifact` Service. The request to the other profile was denied. Neither request downloads an artifact from MinIO.
+
 5. Clone https://github.com/canonical/charmed-kubeflow-uats and run KFP-v2 test.
 
 
