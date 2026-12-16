@@ -14,7 +14,7 @@ spec:
     when:
     - key: request.headers[kubeflow-userid]
       values:
-      - user@example.com
+      - admin@example.com
   - when:
     - key: source.namespace
       values:
