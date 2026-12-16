@@ -11,7 +11,7 @@ In this scenario, the pipeline step pod in the user’s namespace may send a req
 
 ## Requirements
 1. A [clean setup](../clean-setup/).
-2. Manifests from [use case a - Web application access](../use-case-a/)
+2. Manifests from [use case a - Web application access](../use-case-a-web-application-access/)
 
 ## Instructions
 1. Enroll `ml-pipeline` and `ml-pipeline-ui` services in the waypoint.
