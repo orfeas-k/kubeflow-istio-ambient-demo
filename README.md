@@ -1,4 +1,4 @@
-# kubeflow-istio-ambient-demo
+# Migrating Kubeflow to Istio Ambient
 
 Kubeflow gives each profile a separate namespace for user workloads. Tenants share services such as Kubeflow Pipelines (KFP). A pipeline step needs to reach the shared API without gaining access to another tenant's experiments. The notebook controller needs to query kernels across profiles without unrestricted access to notebooks.
 
